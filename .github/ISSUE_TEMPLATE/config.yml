@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/JMTechnical/TDRT/security/policy
+    about: Report vulnerabilities privately, as described in SECURITY.md. Not in a public issue.

@@ -1,0 +1,60 @@
+# Evidence, case data and secrets: never commit these (see CONTRIBUTING.md).
+# scripts/check_repo.py refuses the same things by name and by content.
+
+# disk images and their sidecars
+*.dd
+*.raw
+*.img
+*.001
+*.[eE]01
+*.aff
+*.aff4
+*.tdrt.json
+
+# case folders and everything a case holds
+/cases/
+/demo/
+/evidence/
+case.sqlite*
+keystore.json
+*.keys.json
+*.truth.json
+*.gpx
+
+# credentials
+.env
+.env.*
+*.token
+*.jwt
+*.pem
+
+# footage
+TeslaCam/
+*.mp4
+*.mov
+*.h264
+*.avcc
+
+# logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# editors, assistants, OS
+.vscode/
+.idea/
+*.local.md
+.DS_Store
+Thumbs.db

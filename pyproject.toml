@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdrt"
+version = "0.1.0"
+description = "Tesla Dashcam Recovery Toolkit: forensic imaging, exFAT analysis, carving, decryption, repair, telemetry and reporting for Tesla Dashcam / Sentry Mode recordings"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["forensics", "data-recovery", "tesla", "dashcam", "exfat", "file-carving"]
+dependencies = [
+    "numpy>=1.24",
+    "cryptography>=41",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Security",
+    "Topic :: System :: Recovery Tools",
+]
+
+[project.optional-dependencies]
+ffmpeg = ["imageio-ffmpeg>=0.4.9"]
+gui = ["Pillow>=10"]
+dev = ["pytest>=7", "imageio-ffmpeg>=0.4.9", "Pillow>=10"]
+
+[project.urls]
+Homepage = "https://github.com/JMTechnical/TDRT"
+Documentation = "https://github.com/JMTechnical/TDRT/tree/main/docs"
+Issues = "https://github.com/JMTechnical/TDRT/issues"
+Changelog = "https://github.com/JMTechnical/TDRT/blob/main/CHANGELOG.md"
+
+[project.scripts]
+tdrt = "tdrt.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "ffmpeg: needs an ffmpeg binary",
+    "slow: large synthetic image tests",
+]
